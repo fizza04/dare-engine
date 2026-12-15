@@ -1115,10 +1115,12 @@ fn is_orphan(owner_pid: u32, child: &ChildRecord) -> bool {
 
 /// Terminate one pid this app owns: SIGTERM, a bounded wait, then SIGKILL.
 fn terminate_pid(pid: u32) {
-    let _ = Command::new("kill").args(["-TERM", &pid.to_string()]).status();
+    let _ = Command::new("kill").args(["-TERM", &pid.to_string()])
+        .stderr(Stdio::null()).status();
     for _ in 0..30 {
         let alive = Command::new("kill")
             .args(["-0", &pid.to_string()])
+            .stderr(Stdio::null())
             .status()
             .map(|s| s.success())
             .unwrap_or(false);
@@ -1127,7 +1129,8 @@ fn terminate_pid(pid: u32) {
         }
         std::thread::sleep(std::time::Duration::from_millis(100));
     }
-    let _ = Command::new("kill").args(["-KILL", &pid.to_string()]).status();
+    let _ = Command::new("kill").args(["-KILL", &pid.to_string()])
+        .stderr(Stdio::null()).status();
 }
 
 fn children_path(paths: &Paths) -> PathBuf {
@@ -1176,7 +1179,7 @@ fn write_children(paths: &Paths, children: &[ChildRecord]) -> Result<(), String>
 /// The pid listening on a local TCP port, or `None` when nothing is.
 fn port_listener_pid(port: &str) -> Option<u32> {
     let out = Command::new("lsof")
-        .args(["-nP", "-iTCP", &format!(":{port}"), "-sTCP:LISTEN"])
+        .args(["-nP", &format!("-iTCP:{port}"), "-sTCP:LISTEN"])
         .output()
         .ok()?;
     if !out.status.success() {
@@ -1351,7 +1354,7 @@ fn running_postgres_port(db_dir: &Path) -> Option<String> {
 /// Who is listening on a local port, for a readable startup error.
 fn port_owner(port: &str) -> Option<String> {
     let out = Command::new("lsof")
-        .args(["-nP", "-iTCP", &format!(":{port}"), "-sTCP:LISTEN"])
+        .args(["-nP", &format!("-iTCP:{port}"), "-sTCP:LISTEN"])
         .output()
         .ok()?;
     if !out.status.success() {
@@ -1668,8 +1671,22 @@ pub fn run() {
             cursor_session_stop,
             read_file_b64
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running Clipdesk");
+        .build(tauri::generate_context!())
+        .expect("error while building Clipdesk")
+        .run(|handle, event| match event {
+            tauri::RunEvent::Exit | tauri::RunEvent::ExitRequested { .. } => {
+                // Normal quit: stop the engine children this app owns and
+                // forget the record, so the next launch neither reaps live
+                // processes nor leaves orphans behind.
+                let stack: tauri::State<Stack> = handle.state();
+                if let Ok(message) = stop_stack_state(stack.inner()) {
+                    eprintln!("{message}");
+                }
+                let paths: tauri::State<Paths> = handle.state();
+                let _ = std::fs::remove_file(children_path(paths.inner()));
+            }
+            _ => {}
+        });
 }
 
 fn dirs_fallback() -> PathBuf {
