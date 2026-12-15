@@ -1,0 +1,28 @@
+=== packaged runtime check (installed build def2c718) ===
+Tue Dec 15 16:02:07 UTC 2026
+app: /Applications/Clipdesk.app
+binary sha256: def2c718684c1f9117f999d33abf8733c043dac8a8b0f729087e9cf712937075
+bundled python: /private/var/folders/m_/fv6fjwk9751_3_tknv5ff7ww0000gn/T/opencode/m022py-final/python/bin/python3
+
+--- new code under env -i ---
+	Is the server running on that host and accepting TCP/IP connections?
+workshop.validate_demo(good): []
+workshop.repair_prompt present: True
+treatment.rationale: because the idea says “how to”; it is a tutorial; you asked for 16:9
+choose_title_y (occupied 0.34): (0.78, [0.34])
+Exception ignored while calling deallocator <function ConnectionPool.__del__ at 0x10cdb7d70>:
+Traceback (most recent call last):
+  File "/Users/mac/Library/Application Support/com.clipdesk.missions/runtime/pysite/psycopg_pool/pool.py", line 111, in __del__
+  File "/Users/mac/Library/Application Support/com.clipdesk.missions/runtime/pysite/psycopg_pool/_acompat.py", line 167, in gather
+  File "/private/var/folders/m_/fv6fjwk9751_3_tknv5ff7ww0000gn/T/opencode/m022py-final/python/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1133, in join
+PythonFinalizationError: cannot join thread at interpreter shutdown
+
+--- bundled notices ---
+ffmpeg/LICENSE.md
+ffmpeg/SOURCE_OFFER.md
+ffmpeg/COPYING.LGPLv2.1
+ffmpeg/COPYING.GPLv2
+ffmpeg/COPYING.GPLv3
+ffmpeg/COPYING.LGPLv3
+python/LICENSE
+/Applications/Clipdesk.app/Contents/Resources/node/LICENSE

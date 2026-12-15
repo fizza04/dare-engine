@@ -1,0 +1,49 @@
+=== Mission 022 desktop lifecycle verification ===
+Tue Dec 15 16:00:14 UTC 2026
+app binary sha256: def2c718684c1f9117f999d33abf8733c043dac8a8b0f729087e9cf712937075
+=== 1. normal start ===
+
+--- after normal start ---
+[16:00:53]
+26012     1 /Applications/Clipdesk.app/Contents/MacOS/clipdesk-missions
+26258 26012 /Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/Python.framework/Versi
+26284 26012 /Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/Python.framework/Versi
+ports:
+Python  26258  mac   15u  IPv4    0xf05514536aad2      0t0  TCP 127.0.0.1:3121 (LISTEN)
+Python  26284  mac   26u  IPv4 0xb6bfb78b0eaa4b67      0t0  TCP 127.0.0.1:3122 (LISTEN)
+node    26285  mac   14u  IPv4 0x67b8d99749b62277      0t0  TCP 127.0.0.1:3120 (LISTEN)
+children.json: {"owner_pid":26012,"children":[{"label":"api","pid":26258,"command":"/Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/bin/python3 -m uvicorn --app-dir /Applications/Clipdesk.app/Contents/Resources/app/api app.main:app --host 127.0.0.1 --port 3121"},{"label":"worker","pid":26284,"command":"/Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/bin/python3 -m uvicorn --app-dir /Applications/Clipdesk.app/Contents/Resources/app/worker worker_app.main:app --host 127.0.0.1 --port 3122"},{"label":"web","pid":26285,"command":"/Applications/Clipdesk.app/Contents/Resources/node/bin/node server.js"}]}
+app pid: 26012
+=== 2. unexpected exit (SIGKILL) ===
+
+--- after SIGKILL (children orphaned, record left) ---
+[16:00:59]
+26258     1 /Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/Python.framework/Versi
+26284     1 /Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/Python.framework/Versi
+ports:
+Python  26258  mac   15u  IPv4    0xf05514536aad2      0t0  TCP 127.0.0.1:3121 (LISTEN)
+Python  26284  mac   26u  IPv4 0xb6bfb78b0eaa4b67      0t0  TCP 127.0.0.1:3122 (LISTEN)
+node    26285  mac   14u  IPv4 0x67b8d99749b62277      0t0  TCP 127.0.0.1:3120 (LISTEN)
+children.json: {"owner_pid":26012,"children":[{"label":"api","pid":26258,"command":"/Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/bin/python3 -m uvicorn --app-dir /Applications/Clipdesk.app/Contents/Resources/app/api app.main:app --host 127.0.0.1 --port 3121"},{"label":"worker","pid":26284,"command":"/Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/bin/python3 -m uvicorn --app-dir /Applications/Clipdesk.app/Contents/Resources/app/worker worker_app.main:app --host 127.0.0.1 --port 3122"},{"label":"web","pid":26285,"command":"/Applications/Clipdesk.app/Contents/Resources/node/bin/node server.js"}]}
+=== 3. restart (reaper) ===
+
+--- after restart (orphans reclaimed, fresh children, same ports) ---
+[16:01:34]
+28637     1 /Applications/Clipdesk.app/Contents/MacOS/clipdesk-missions
+29288 28637 /Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/Python.framework/Versi
+29439 28637 /Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/Python.framework/Versi
+ports:
+Python  29288  mac   15u  IPv4 0xcfa485436aa8b09f      0t0  TCP 127.0.0.1:3121 (LISTEN)
+Python  29439  mac   18u  IPv4 0xee08d7be558e4a03      0t0  TCP 127.0.0.1:3122 (LISTEN)
+node    29440  mac   14u  IPv4 0x367aa563033667e9      0t0  TCP 127.0.0.1:3120 (LISTEN)
+children.json: {"owner_pid":28637,"children":[{"label":"api","pid":29288,"command":"/Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/bin/python3 -m uvicorn --app-dir /Applications/Clipdesk.app/Contents/Resources/app/api app.main:app --host 127.0.0.1 --port 3121"},{"label":"worker","pid":29439,"command":"/Users/mac/Library/Application Support/com.clipdesk.missions/runtime/python/bin/python3 -m uvicorn --app-dir /Applications/Clipdesk.app/Contents/Resources/app/worker worker_app.main:app --host 127.0.0.1 --port 3122"},{"label":"web","pid":29440,"command":"/Applications/Clipdesk.app/Contents/Resources/node/bin/node server.js"}]}
+app pid: 28637
+api identity: {"pid":29288,"commit":null,"source_digest":"b420b97226f0845b3f92f534a1a776d37665ebfea3176e209106df75d3bc4d20","database":{"host":"127.0.0.1","name":"clipdesk","kind":"local"},"deployment_id":"developm
+=== 4. normal quit ===
+
+--- after normal quit (children stopped, record forgotten) ---
+[16:01:42]
+ports:
+children.json: (none)
+app log tail:
+local engine did not start: Clipdesk is already running; bring that window to the front.

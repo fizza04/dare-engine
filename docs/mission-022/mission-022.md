@@ -198,10 +198,39 @@ this is an environment property, not a code defect.
 
 ---
 
-## 5. Build and packaging
+## 5. Build, packaging and installed application (gates S, T, X)
 
-_Pending — the updated macOS application build and packaged-runtime
-certification are recorded here when complete._
+A real release build was produced from this branch and installed as the one
+authoritative `/Applications/Clipdesk.app`.
+
+| Fact | Value |
+| --- | --- |
+| DMG | `desktop/src-tauri/target/release/bundle/dmg/Clipdesk_0.1.0_aarch64.dmg` (287.44 MiB) |
+| Installed binary sha256 | `def2c718684c1f9117f999d33abf8733c043dac8a8b0f729087e9cf712937075` |
+| Codesign identifier | `com.clipdesk.missions` |
+| Packaged engine | bundled Python runs the new `repair_prompt`, the readable treatment rationale and `choose_title_y` under `env -i` |
+| Bundled notices | FFmpeg `LICENSE.md` + `COPYING.*` + `SOURCE_OFFER.md`; Python `LICENSE`; Node `LICENSE` |
+| API runtime identity | `database.name = clipdesk`, `source_digest b420b972…` |
+| Creator data | `~/Library/Application Support/com.clipdesk.missions` preserved; PostgreSQL data untouched |
+
+### 5.1 Orphan lifecycle, exercised for real
+
+`scripts/mission022_lifecycle_test.sh` ran the four cases against the installed
+build. Full transcript: `docs/mission-022/evidence/desktop/lifecycle-test.txt`.
+
+1. **Normal start** — app `26012`, api/worker/web `26258/26284/26285` on
+   3121/3122/3120, `children.json` written with the real command lines.
+2. **Unexpected exit (SIGKILL)** — the three children survived, reparented to
+   launchd (ppid 1), and the record was left behind. This is the Mission 021
+   defect reproduced on the old build (`6517/7178/7179`).
+3. **Restart** — the reaper reclaimed exactly those three (verified by command
+   line and reparented state), then started fresh children `29288/29439/29440`
+   on the **same** ports, and the API reported its Clipdesk identity. An
+   orphaned listener from the older build that predates the record was also
+   reclaimed instead of blocking the launch.
+4. **Normal quit** — no processes, no listeners, `children.json` removed.
+
+Packaged-runtime evidence: `docs/mission-022/evidence/desktop/packaged-runtime.txt`.
 
 ---
 
@@ -227,12 +256,12 @@ certification are recorded here when complete._
 | P. Actual Director revisions | VERIFIED | Mission 021 undo/redo/plan versions |
 | Q. Reversible creator learning | VERIFIED | Mission 021 |
 | R. Complete application UX audit | PARTIALLY VERIFIED | Mission 021 audit; not re-run end to end |
-| S. Packaged runtime verified | PENDING | build in progress |
-| T. Desktop reliability verified | PARTIALLY VERIFIED | code + unit tests; runtime reinstall pending |
+| S. Packaged runtime verified | VERIFIED | release build; bundled Python runs the new code under `env -i`; notices present |
+| T. Desktop reliability verified | VERIFIED | normal start, SIGKILL, restart (reaper), normal quit all exercised; transcript |
 | U. Three publication-oriented exports | NOT DONE | scope deferred; weak footage not stretched |
 | V. Independent creative criticism | VERIFIED (concepts) | second-model critic; video critique not done |
 | W. Complete installed-application journey | NOT RE-RUN | Mission 021 journey stands |
-| X. Updated installed application | PENDING | build in progress |
+| X. Updated installed application | VERIFIED | `def2c718…` installed as `/Applications/Clipdesk.app`; creator data preserved |
 | Y. Security and licence checks | VERIFIED | MIT preserved; licence + credential tests pass |
 | Z. Canonical integration | EXTERNALLY BLOCKED | PR #11 merge is owner-gated; work protected on the fork |
 
