@@ -322,7 +322,7 @@ Packaged-runtime evidence: `docs/mission-022/evidence/desktop/packaged-runtime.t
 | Item | Value |
 | --- | --- |
 | Branch | `mission/022-creative-excellence` |
-| Branch tip | `8bba911` |
+| Branch tip | see `git log --oneline -1` on `mission/022-creative-excellence` |
 | Remote | `fork` = `fizza04/dare-engine` (pushed) |
 | Canonical | `aneebiqbal/dare-engine` · PR #11 OPEN / `MERGEABLE`, merge owner-gated |
 | Installed app | `/Applications/Clipdesk.app`, binary `def2c718…`, `com.clipdesk.missions` |
