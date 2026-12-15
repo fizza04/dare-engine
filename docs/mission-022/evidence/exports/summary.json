@@ -1,0 +1,29 @@
+{
+  "A-search-bar-that-judges-you": {
+    "idea_id": "c40e9ac9-6bb9-4745-b65e-1c050c2ef2cf",
+    "folder": "docs/mission-022/evidence/exports/A-search-bar-that-judges-you",
+    "treatment": "entertaining_invention",
+    "duration": 7.967,
+    "clips": 4,
+    "captions": 4,
+    "title": "The Search Bar That Judges You"
+  },
+  "C-the-mouse-that-reads-your-mind": {
+    "idea_id": "1d6dbda4-2ed3-456d-bae8-20131c573c7a",
+    "folder": "docs/mission-022/evidence/exports/C-the-mouse-that-reads-your-mind",
+    "treatment": "creative_challenge",
+    "duration": 8.043,
+    "clips": 4,
+    "captions": 4,
+    "title": "The Mouse That Reads Your Mind"
+  },
+  "D-excel-chart-that-eats-data": {
+    "idea_id": "25837268-1472-4923-b544-f08cbcb0bda0",
+    "folder": "docs/mission-022/evidence/exports/D-excel-chart-that-eats-data",
+    "treatment": "software_walkthrough",
+    "duration": 7.967,
+    "clips": 4,
+    "captions": 4,
+    "title": "The Chart That Eats Its Own Data"
+  }
+}

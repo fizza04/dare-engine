@@ -1,0 +1,25 @@
+{
+  "idea_id": "25837268-1472-4923-b544-f08cbcb0bda0",
+  "title": "The Chart That Eats Its Own Data",
+  "duration_seconds": 7.967,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "clips": 4,
+  "camera_regions": 0,
+  "cursor": false,
+  "cursor_error": null,
+  "webcam": false,
+  "webcam_error": null,
+  "graphics": 0,
+  "graphics_error": null,
+  "aspect": "auto",
+  "captions": true,
+  "caption_count": 4,
+  "source": {
+    "recording_id": "555d4aa7-8ade-4a1c-b27f-479b96b34395",
+    "filename": "D-excel-chart-that-eats-data.mp4",
+    "duration_seconds": 7.933333
+  },
+  "basis": "planned scene timings",
+  "engine": "ffmpeg cut+concat (deterministic)"
+}

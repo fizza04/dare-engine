@@ -1,0 +1,39 @@
+```json
+{
+  "scores": {
+    "opening": 6,
+    "entertainment": 3,
+    "originality": 7,
+    "visual_clarity": 8,
+    "pacing": 5,
+    "on_screen_text": 9,
+    "camera_motion": 1,
+    "graphics": 8,
+    "payoff": 7,
+    "ending": 4
+  },
+  "findings": [
+    {
+      "at": 1,
+      "finding": "The video starts with a static shot of a search bar, which is not engaging.",
+      "severity": "weak"
+    },
+    {
+      "at": 3,
+      "finding": "The text 'Type a command without please.' is not visually distinct, making it hard to read.",
+      "severity": "weak"
+    },
+    {
+      "at": 5,
+      "finding": "The button remains gray even when the command is typed correctly, which is confusing.",
+      "severity": "weak"
+    },
+    {
+      "at": 7,
+      "finding": "The payoff is not clear until the last frame, which is a common pitfall in videos.",
+      "severity": "weak"
+    }
+  ],
+  "overall": "The video has potential but lacks engagement and clarity in its presentation."
+}
+```

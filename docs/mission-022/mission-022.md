@@ -179,6 +179,39 @@ completion conditions.
 simpler, shortest, talking points, Urdu and a mixed line. Evidence:
 `docs/mission-022/evidence/narration.json`.
 
+### 3.5 Three publication-oriented exports (gate U)
+
+Three of the demonstrations were recorded as real screen footage
+(`scripts/mission022_capture_demos.py`), then rendered through the real draft
+pipeline (`scripts/mission022_render_videos.py`) on a **throwaway** database
+(`clipdesk_m022`); the owner's database was never touched. Each uses a
+different treatment and structure.
+
+| Export | Treatment | Duration | Clips | Captions | Container |
+| --- | --- | --- | --- | --- | --- |
+| The Search Bar That Judges You | `entertaining_invention` | 7.97 s | 4 | 4 | 1920×1080 h264+aac |
+| The Mouse That Reads Your Mind | `creative_challenge` | 8.04 s | 4 | 4 | 1920×1080 h264+aac |
+| The Chart That Eats Its Own Data | `software_walkthrough` | 7.97 s | 4 | 4 | 1920×1080 h264+aac |
+
+Evidence: `docs/mission-022/evidence/exports/` (video + metadata),
+`docs/mission-022/evidence/footage/` (source recordings).
+
+**Independent criticism (gate V).** `scripts/mission022_video_critic.py` sent
+four sampled frames (1 s/3 s/5 s/7 s) of each export to the vision model
+`qwen2.5vl:7b`. **Disclosed method: sampled frames only — no full playback and
+no audio analysis.** Timestamped findings:
+`docs/mission-022/evidence/review/video-critic.json`.
+
+Significant weaknesses it named:
+- **A** — static opening; the payoff only reads in the last frame; entertainment 3/10.
+- **C** — no camera movement (0/10); the title and caption text repeat across frames.
+- **D** — the on-screen text is a command/conclusion rather than a description of what is happening.
+
+These are real. The exports are short engineering demonstrations, not owner
+videos; the camera is static because the engineering footage carries no cursor
+telemetry for the attention engine to read. They are labelled as such and are
+not counted as owner videos.
+
 ---
 
 ## 4. Verification
@@ -258,8 +291,8 @@ Packaged-runtime evidence: `docs/mission-022/evidence/desktop/packaged-runtime.t
 | R. Complete application UX audit | PARTIALLY VERIFIED | Mission 021 audit; not re-run end to end |
 | S. Packaged runtime verified | VERIFIED | release build; bundled Python runs the new code under `env -i`; notices present |
 | T. Desktop reliability verified | VERIFIED | normal start, SIGKILL, restart (reaper), normal quit all exercised; transcript |
-| U. Three publication-oriented exports | NOT DONE | scope deferred; weak footage not stretched |
-| V. Independent creative criticism | VERIFIED (concepts) | second-model critic; video critique not done |
+| U. Three publication-oriented exports | PARTIALLY VERIFIED | three real 1080p exports with three treatments; critic found static camera and weak openings; not re-rendered |
+| V. Independent creative criticism | VERIFIED | second-model critic for concepts + timestamped vision-model review of the exports (sampled frames, disclosed) |
 | W. Complete installed-application journey | NOT RE-RUN | Mission 021 journey stands |
 | X. Updated installed application | VERIFIED | `def2c718…` installed as `/Applications/Clipdesk.app`; creator data preserved |
 | Y. Security and licence checks | VERIFIED | MIT preserved; licence + credential tests pass |

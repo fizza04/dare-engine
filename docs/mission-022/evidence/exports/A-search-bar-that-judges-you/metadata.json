@@ -1,0 +1,25 @@
+{
+  "idea_id": "c40e9ac9-6bb9-4745-b65e-1c050c2ef2cf",
+  "title": "The Search Bar That Judges You",
+  "duration_seconds": 7.967,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "clips": 4,
+  "camera_regions": 0,
+  "cursor": false,
+  "cursor_error": null,
+  "webcam": false,
+  "webcam_error": null,
+  "graphics": 0,
+  "graphics_error": null,
+  "aspect": "auto",
+  "captions": true,
+  "caption_count": 4,
+  "source": {
+    "recording_id": "b5e5f548-6c2d-43e9-bbdb-5759fa6451ed",
+    "filename": "A-search-bar-that-judges-you.mp4",
+    "duration_seconds": 7.933333
+  },
+  "basis": "planned scene timings",
+  "engine": "ffmpeg cut+concat (deterministic)"
+}

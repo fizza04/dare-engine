@@ -1,0 +1,25 @@
+{
+  "idea_id": "1d6dbda4-2ed3-456d-bae8-20131c573c7a",
+  "title": "The Mouse That Reads Your Mind",
+  "duration_seconds": 8.043,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "clips": 4,
+  "camera_regions": 0,
+  "cursor": false,
+  "cursor_error": null,
+  "webcam": false,
+  "webcam_error": null,
+  "graphics": 0,
+  "graphics_error": null,
+  "aspect": "auto",
+  "captions": true,
+  "caption_count": 4,
+  "source": {
+    "recording_id": "760d8616-7678-4d25-8b85-c17718a970f2",
+    "filename": "C-the-mouse-that-reads-your-mind.mp4",
+    "duration_seconds": 9.8
+  },
+  "basis": "planned scene timings",
+  "engine": "ffmpeg cut+concat (deterministic)"
+}

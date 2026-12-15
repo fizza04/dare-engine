@@ -1,0 +1,119 @@
+{
+  "A-search-bar-that-judges-you": {
+    "scores": {
+      "opening": 6,
+      "entertainment": 3,
+      "originality": 7,
+      "visual_clarity": 8,
+      "pacing": 5,
+      "on_screen_text": 9,
+      "camera_motion": 1,
+      "graphics": 8,
+      "payoff": 7,
+      "ending": 4
+    },
+    "findings": [
+      {
+        "at": 1,
+        "finding": "The video starts with a static shot of a search bar, which is not engaging.",
+        "severity": "weak"
+      },
+      {
+        "at": 3,
+        "finding": "The text 'Type a command without please.' is not visually distinct, making it hard to read.",
+        "severity": "weak"
+      },
+      {
+        "at": 5,
+        "finding": "The button remains gray even when the command is typed correctly, which is confusing.",
+        "severity": "weak"
+      },
+      {
+        "at": 7,
+        "finding": "The payoff is not clear until the last frame, which is a common pitfall in videos.",
+        "severity": "weak"
+      }
+    ],
+    "overall": "The video has potential but lacks engagement and clarity in its presentation.",
+    "method": "sampled frames at 1s/3s/5s/7s; no full playback or audio analysis",
+    "model": "qwen2.5vl:7b"
+  },
+  "C-the-mouse-that-reads-your-mind": {
+    "scores": {
+      "opening": 5,
+      "entertainment": 4,
+      "originality": 3,
+      "visual_clarity": 7,
+      "pacing": 6,
+      "on_screen_text": 8,
+      "camera_motion": 0,
+      "graphics": 7,
+      "payoff": 5,
+      "ending": 4
+    },
+    "findings": [
+      {
+        "at": 1,
+        "finding": "The text 'The Mouse That Reads Your Mind' is repeated across all frames, which could be seen as a lack of originality.",
+        "severity": "strong"
+      },
+      {
+        "at": 3,
+        "finding": "The phrase 'Move slowly to trick the AI. Move fast to catch it.' is repeated across all frames, which could be seen as a lack of originality.",
+        "severity": "strong"
+      },
+      {
+        "at": 5,
+        "finding": "The phrase 'That is the whole game.' is repeated across all frames, which could be seen as a lack of originality.",
+        "severity": "strong"
+      },
+      {
+        "at": 7,
+        "finding": "The phrase 'This button dodges a slow cursor.' is repeated across all frames, which could be seen as a lack of originality.",
+        "severity": "strong"
+      }
+    ],
+    "overall": "The video lacks originality and creativity in its presentation and text, which could be improved to enhance entertainment and engagement.",
+    "method": "sampled frames at 1s/3s/5s/7s; no full playback or audio analysis",
+    "model": "qwen2.5vl:7b"
+  },
+  "D-excel-chart-that-eats-data": {
+    "scores": {
+      "opening": 7,
+      "entertainment": 5,
+      "originality": 8,
+      "visual_clarity": 9,
+      "pacing": 6,
+      "on_screen_text": 7,
+      "camera_motion": "none",
+      "graphics": 8,
+      "payoff": 6,
+      "ending": 5
+    },
+    "findings": [
+      {
+        "at": 1,
+        "finding": "The chart is labeled 'READY TO EAT', which may not be relevant to the data visualization.",
+        "severity": "weak"
+      },
+      {
+        "at": 3,
+        "finding": "The phrase 'ALL DATA CONSUMED' appears on the screen, which is not a typical label for a chart.",
+        "severity": "weak"
+      },
+      {
+        "at": 5,
+        "finding": "The phrase 'Watch the bars shrink and the cells vanish.' is a command rather than a description of what is happening.",
+        "severity": "weak"
+      },
+      {
+        "at": 7,
+        "finding": "The phrase 'The sheet ends up empty.' is a conclusion rather than a description of what is happening.",
+        "severity": "weak"
+      }
+    ],
+    "overall": "The video has a clear and well-designed visual presentation, but the on-screen text and voice-over could be more aligned with the content being shown to enhance the viewer's understanding and engagement.",
+    "method": "sampled frames at 1s/3s/5s/7s; no full playback or audio analysis",
+    "model": "qwen2.5vl:7b"
+  }
+}
