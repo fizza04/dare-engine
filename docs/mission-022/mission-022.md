@@ -306,11 +306,39 @@ Packaged-runtime evidence: `docs/mission-022/evidence/desktop/packaged-runtime.t
 - Native screen recording was not exercised (macOS denies this process Screen
   Recording and Accessibility). Import/browser capture was used, which the
   mission permits.
-- Three publication-oriented videos were not produced. The mission forbids
-  stretching weak footage or repeating ten-second clips, and no new owner
-  footage exists; the five demonstrations are real but were not edited into
-  three finished publication videos in this pass.
+- Three publication-oriented videos were produced and reviewed, but the critic
+  found real weaknesses (static openings, no camera movement, command-style
+  captions). They are short engineering demonstrations and are labelled as such;
+  they are not owner videos.
 - Engineering demonstrations are labelled as such and are not counted as owner
   videos.
 - The canonical merge and production deploy remain owner-gated. Nothing was
   bypassed.
+
+---
+
+## 8. Identities and security
+
+| Item | Value |
+| --- | --- |
+| Branch | `mission/022-creative-excellence` |
+| Branch tip | `59021f9` |
+| Remote | `fork` = `fizza04/dare-engine` (pushed) |
+| Canonical | `aneebiqbal/dare-engine` · PR #11 OPEN / `MERGEABLE`, merge owner-gated |
+| Installed app | `/Applications/Clipdesk.app`, binary `def2c718…`, `com.clipdesk.missions` |
+| Packaged engine digest | `b420b972…` |
+| Licence | MIT preserved; bundled FFmpeg/Python/Node notices verified |
+
+**Security.** The authorized `gh` account is `fizza04`; the canonical merge is
+a permission action that only the owner can perform. A GitHub credential was
+observed embedded in an unrelated local Git remote during reconnaissance; it is
+not printed here and should be rotated by the owner through the normal process.
+No token is committed, the Workshop sandbox and CSP are unchanged, and no
+arbitrary shell execution was added.
+
+**Exact remaining blockers.**
+1. Canonical merge of PR #11 (owner permission).
+2. Production deploy (CI-gated on `main`).
+3. The three exports lack camera movement because the engineering footage has no
+   cursor telemetry; a real owner recording with telemetry would exercise it.
+4. The full installed-application journey was not re-run in this pass.
